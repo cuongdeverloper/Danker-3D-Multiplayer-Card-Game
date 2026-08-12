@@ -1,0 +1,449 @@
+[gd_scene format=3 uid="uid://b5x4trwcg41yo"]
+
+[ext_resource type="Script" uid="uid://4ue8bs6rs76p" path="res://player.gd" id="1_88gup"]
+[ext_resource type="PackedScene" uid="uid://cknrdut32uymm" path="res://character/Idle.fbx" id="2_42v8c"]
+[ext_resource type="Script" uid="uid://ujdaxuywjoht" path="res://interact_zone.gd" id="2_bisa2"]
+[ext_resource type="Script" uid="uid://blebpxd1uspgn" path="res://hand_display.gd" id="3_4o3f6"]
+[ext_resource type="Script" uid="uid://t151l20knj6x" path="res://played_cards_display.gd" id="3_ka7wq"]
+[ext_resource type="AnimationLibrary" uid="uid://7t3jp3v04gwj" path="res://animations/player_animations.tres" id="3_mb7s7"]
+[ext_resource type="Script" uid="uid://cjcsnfxqihjj4" path="res://turn_status_label.gd" id="4_8cv3p"]
+[ext_resource type="Script" uid="uid://cg7o66kfb077h" path="res://play_button.gd" id="4_v5vuv"]
+[ext_resource type="Script" uid="uid://dlyjpd0hgccoy" path="res://card_ui.gd" id="5_xorjj"]
+[ext_resource type="Script" uid="uid://d0efmrd6d57sd" path="res://network_test.gd" id="6_x5k2b"]
+[ext_resource type="Script" uid="uid://ce6rtkupu5qjb" path="res://skip_button.gd" id="7_01y1d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7n77a"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r03fc"]
+albedo_color = Color(0.84705883, 0.8117647, 0.7529412, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_7n77a"]
+size = Vector3(15, 0.2, 15)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7n77a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ydn5"]
+size = Vector3(10, 1.3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qaday"]
+albedo_color = Color(0.9098039, 0.8784314, 0.8352941, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ydn5"]
+size = Vector3(15, 3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2glw"]
+albedo_color = Color(0.9098039, 0.8784314, 0.8352941, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yirog"]
+albedo_color = Color(0.9098039, 0.8784314, 0.8352941, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4x7m"]
+albedo_color = Color(0.9098039, 0.8784314, 0.8352941, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_byssr"]
+size = Vector3(3, 1, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bftqk"]
+albedo_color = Color(0.41960785, 0.2901961, 0.19607843, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_byssr"]
+size = Vector3(1.3, 1, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_78bhq"]
+size = Vector3(5, 2, 5)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7n77a"]
+size = Vector2(1.1, 2.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mb7s7"]
+albedo_color = Color(0.11764706, 0.36078432, 0.20392157, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_107jk"]
+albedo_color = Color(0.2901961, 0.19607843, 0.13333334, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_78bhq"]
+size = Vector3(0.6, 0.08, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wyblv"]
+size = Vector3(0.6, 0.6, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_klgks"]
+size = Vector3(0.15, 1.4, 0.15)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_78bhq"]
+
+[sub_resource type="Sky" id="Sky_byssr"]
+sky_material = SubResource("ProceduralSkyMaterial_78bhq")
+
+[sub_resource type="Environment" id="Environment_3ydn5"]
+background_mode = 2
+sky = SubResource("Sky_byssr")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Room" type="Node3D" unique_id=1654253990]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1384162980]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=17709973]
+shape = SubResource("BoxShape3D_7n77a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1986368739]
+material_override = SubResource("StandardMaterial3D_r03fc")
+mesh = SubResource("BoxMesh_7n77a")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1108135402 node_paths=PackedStringArray("hand_display")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 2
+script = ExtResource("1_88gup")
+hand_display = NodePath("../HandContainer/CardRow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=912239105]
+shape = SubResource("CapsuleShape3D_7n77a")
+
+[node name="Idle" parent="Player" unique_id=1266951821 instance=ExtResource("2_42v8c")]
+transform = Transform3D(-1.8, 0, -1.57361e-07, 0, 1.8, 0, 1.57361e-07, 0, -1.8, 0, -1, 0)
+
+[node name="Skeleton3D" parent="Player/Idle" index="0" unique_id=1761791615]
+bones/0/position = Vector3(-0.010302677, 0.91052383, 0.024806073)
+bones/0/rotation = Quaternion(-0.09991955, -0.24614064, 0.007624653, 0.9640398)
+bones/1/rotation = Quaternion(-0.009738877, -0.045853794, -0.012781839, 0.998819)
+bones/2/rotation = Quaternion(0.10362324, -0.005473714, -0.004567287, 0.9945911)
+bones/3/rotation = Quaternion(0.10622063, -0.005623557, -0.0052918927, 0.9943126)
+bones/4/rotation = Quaternion(0.03592909, 0.05696388, 0.026926987, 0.9973662)
+bones/5/rotation = Quaternion(0.16235757, 0.18679512, 0.07181582, 0.9662247)
+bones/9/rotation = Quaternion(0.28630573, 0.42985836, -0.7087857, 0.4804932)
+bones/10/rotation = Quaternion(0.49881464, -0.1148416, 0.49115998, 0.7048102)
+bones/11/rotation = Quaternion(0.0067436663, -0.0027154146, 0.417477, 0.9086585)
+bones/12/rotation = Quaternion(-0.08514801, -0.8423219, -0.20890649, 0.48949128)
+bones/13/rotation = Quaternion(0.18750052, 0.038706936, 0.057141725, 0.9798369)
+bones/14/rotation = Quaternion(0.006582465, 0.17747085, 0.030831361, 0.98362106)
+bones/15/rotation = Quaternion(-0.019478384, 0.011620448, 0.16820668, 0.98549086)
+bones/17/rotation = Quaternion(0.30054256, 0.011317773, -0.040488303, 0.95284146)
+bones/18/rotation = Quaternion(0.500249, 0.0023394283, -0.033137184, 0.8652441)
+bones/19/rotation = Quaternion(0.20894863, -2.8272367e-05, -0.004306687, 0.97791713)
+bones/21/rotation = Quaternion(0.4298523, -0.0125444, -0.061730895, 0.90069914)
+bones/22/rotation = Quaternion(0.5332102, 0.00324981, -0.04705925, 0.84466666)
+bones/23/rotation = Quaternion(0.151682, -0.0006287825, -0.008139951, 0.9883957)
+bones/25/rotation = Quaternion(0.48758137, -0.03556033, -0.05620717, 0.87054056)
+bones/26/rotation = Quaternion(0.5880356, 0.0008172308, -0.0672847, 0.8060313)
+bones/27/rotation = Quaternion(0.2263079, -0.00031309135, -0.0252588, 0.97372824)
+bones/29/rotation = Quaternion(0.57985973, -0.063691325, -0.006717026, 0.8121953)
+bones/30/rotation = Quaternion(0.533429, 0.001241043, -0.04050805, 0.84487337)
+bones/31/rotation = Quaternion(0.12656814, -0.00037826618, -0.0068690227, 0.99193406)
+bones/39/rotation = Quaternion(-0.17148264, 0.46019754, -0.75769, -0.42978823)
+bones/40/rotation = Quaternion(0.4600064, -0.28250176, -0.6425387, 0.54381156)
+bones/41/rotation = Quaternion(0.009227615, 0.001640327, -0.76503235, 0.64392364)
+bones/42/rotation = Quaternion(-0.19398083, 0.38943622, 0.29876798, 0.8493814)
+bones/43/rotation = Quaternion(0.34183425, -0.02777227, -0.11812767, 0.93189263)
+bones/44/rotation = Quaternion(-0.11396491, -0.1939717, 0.17506707, 0.95850855)
+bones/45/rotation = Quaternion(-0.24288203, -0.032764852, 0.31205893, 0.9179075)
+bones/47/rotation = Quaternion(0.11233389, 0.048532683, -0.034835733, 0.9918731)
+bones/48/rotation = Quaternion(0.28025657, -0.0011179718, 0.042450603, 0.9589854)
+bones/49/rotation = Quaternion(0.2544004, 0.0005894443, 0.03585219, 0.9664341)
+bones/51/rotation = Quaternion(0.4499039, -0.009189546, 0.042012252, 0.8920409)
+bones/52/rotation = Quaternion(0.83154285, -0.0018422548, 0.064722516, 0.5516738)
+bones/53/rotation = Quaternion(0.1631098, 0.007922242, 0.011148713, 0.98651314)
+bones/55/rotation = Quaternion(0.4761347, 0.041606024, -0.018444637, 0.878194)
+bones/56/rotation = Quaternion(0.76544327, -0.00043411806, 0.08543151, 0.63780725)
+bones/57/rotation = Quaternion(0.4310599, 0.019189006, 0.056557268, 0.90034467)
+bones/59/rotation = Quaternion(0.5377284, 0.06028029, -0.013429792, 0.8408532)
+bones/60/rotation = Quaternion(0.64518136, -0.00022942727, 0.088280894, 0.75891215)
+bones/61/rotation = Quaternion(0.48405087, 0.0002891764, 0.06618829, 0.8725331)
+bones/65/rotation = Quaternion(0.45895702, -0.533386, 0.54288244, -0.4584065)
+bones/67/rotation = Quaternion(0.45895702, -0.533386, 0.54288244, -0.4584065)
+bones/76/rotation = Quaternion(0.31252182, 0.004334108, 0.94333905, -0.11145728)
+bones/77/rotation = Quaternion(-0.49075103, -0.0071620876, 0.024966525, 0.87091273)
+bones/78/rotation = Quaternion(0.37847206, -0.03378356, 0.0353498, 0.9243204)
+bones/79/rotation = Quaternion(0.97802603, -0.13854279, 0.102807716, 0.11705427)
+bones/81/rotation = Quaternion(0.083866574, 0.078237906, 0.9912279, -0.06566925)
+bones/82/rotation = Quaternion(-0.4436763, 0.059060425, 0.017696163, 0.8940638)
+bones/83/rotation = Quaternion(0.50920683, 0.15630662, -0.076160535, 0.84289753)
+bones/84/rotation = Quaternion(0.9635556, 0.0022336429, -0.05293615, 0.26220864)
+
+[node name="AnimationPlayer" parent="Player/Idle" index="1" unique_id=2138821704]
+libraries/ = ExtResource("3_mb7s7")
+
+[node name="CameraPivot" type="Node3D" parent="Player" unique_id=1576313923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot" unique_id=297523772]
+spring_length = 3.0
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="Player/CameraPivot/SpringArm3D" unique_id=34541940]
+current = true
+
+[node name="Wall_North" type="StaticBody3D" parent="." unique_id=685045980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_North" unique_id=1875976603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03451109)
+shape = SubResource("BoxShape3D_3ydn5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_North" unique_id=1515378596]
+material_override = SubResource("StandardMaterial3D_qaday")
+mesh = SubResource("BoxMesh_3ydn5")
+
+[node name="Wall_South" type="StaticBody3D" parent="." unique_id=294607146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 7.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_South" unique_id=1174482853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.009425163)
+shape = SubResource("BoxShape3D_3ydn5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_South" unique_id=278284536]
+material_override = SubResource("StandardMaterial3D_s2glw")
+mesh = SubResource("BoxMesh_3ydn5")
+
+[node name="Wall_East" type="StaticBody3D" parent="." unique_id=25623079]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_East" unique_id=492230112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8038065e-08, 0, 0.4126625)
+shape = SubResource("BoxShape3D_3ydn5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_East" unique_id=1741772516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.731513e-08, 0, 0.3961239)
+material_override = SubResource("StandardMaterial3D_yirog")
+mesh = SubResource("BoxMesh_3ydn5")
+
+[node name="Wall_West" type="StaticBody3D" parent="." unique_id=6056003]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_West" unique_id=765945659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3198972e-09, 0, -2.4240499)
+shape = SubResource("BoxShape3D_3ydn5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall_West" unique_id=729338550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0485749e-07, 0, -2.3988605)
+material_override = SubResource("StandardMaterial3D_k4x7m")
+mesh = SubResource("BoxMesh_3ydn5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1708889281]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 8, 10)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1048486601]
+transform = Transform3D(0.8660253, 0.35355335, -0.35355335, 0, 0.7071067, 0.7071067, 0.49999997, -0.61237234, 0.61237234, 0, 0, 0)
+light_color = Color(1, 0.95686275, 0.8784314, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Table" type="StaticBody3D" parent="." unique_id=1926876239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table" unique_id=1443203497]
+shape = SubResource("BoxShape3D_byssr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Table" unique_id=1652118303]
+material_override = SubResource("StandardMaterial3D_bftqk")
+mesh = SubResource("BoxMesh_byssr")
+
+[node name="Seat_1" type="Marker3D" parent="Table" unique_id=279498832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.2)
+
+[node name="Seat_2" type="Marker3D" parent="Table" unique_id=1482848862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2.2)
+
+[node name="Seat_3" type="Marker3D" parent="Table" unique_id=581531872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1, 0)
+
+[node name="Seat_4" type="Marker3D" parent="Table" unique_id=1515044425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1, 0)
+
+[node name="InteractZone" type="Area3D" parent="Table" unique_id=28412149 node_paths=PackedStringArray("card_ui", "main_camera", "table_camera", "seats", "hand_display", "hand_container", "played_cards_display", "turn_status_label", "play_button", "skip_button")]
+collision_mask = 3
+script = ExtResource("2_bisa2")
+card_ui = NodePath("../../CardUI")
+main_camera = NodePath("../../Player/CameraPivot/SpringArm3D/ThirdPersonCamera")
+table_camera = NodePath("../../TableCamera")
+seats = [NodePath("../Seat_1"), NodePath("../Seat_2"), NodePath("../Seat_3"), NodePath("../Seat_4")]
+hand_display = NodePath("../../HandContainer/CardRow")
+hand_container = NodePath("../../HandContainer")
+played_cards_display = NodePath("../../CardUI/PlayedCardsArea/PlayedCardsRow")
+turn_status_label = NodePath("../../CardUI/TurnStatusLabel")
+play_button = NodePath("../../HandContainer/PlayButton")
+skip_button = NodePath("../../HandContainer/SkipButton")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table/InteractZone" unique_id=2129713660]
+shape = SubResource("BoxShape3D_78bhq")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Table" unique_id=285130509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+light_color = Color(1, 0.9098039, 0.72156864, 1)
+light_energy = 4.0
+
+[node name="TableCloth" type="MeshInstance3D" parent="Table" unique_id=244249046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("PlaneMesh_7n77a")
+surface_material_override/0 = SubResource("StandardMaterial3D_mb7s7")
+
+[node name="Chair" type="Node3D" parent="Table" unique_id=419588856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.2)
+
+[node name="SeatCushion" type="MeshInstance3D" parent="Table/Chair" unique_id=1826115294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_78bhq")
+
+[node name="Backrest" type="MeshInstance3D" parent="Table/Chair" unique_id=58639966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.29)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_wyblv")
+
+[node name="Leg" type="MeshInstance3D" parent="Table/Chair" unique_id=206496000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_klgks")
+
+[node name="Chair2" type="Node3D" parent="Table" unique_id=2105975006]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -2.2)
+
+[node name="SeatCushion" type="MeshInstance3D" parent="Table/Chair2" unique_id=1786344349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_78bhq")
+
+[node name="Backrest" type="MeshInstance3D" parent="Table/Chair2" unique_id=687096442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.29)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_wyblv")
+
+[node name="Leg" type="MeshInstance3D" parent="Table/Chair2" unique_id=20891423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_klgks")
+
+[node name="Chair3" type="Node3D" parent="Table" unique_id=1478968046]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.2, 1, 0)
+
+[node name="SeatCushion" type="MeshInstance3D" parent="Table/Chair3" unique_id=583892316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_78bhq")
+
+[node name="Backrest" type="MeshInstance3D" parent="Table/Chair3" unique_id=2025016852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.29)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_wyblv")
+
+[node name="Leg" type="MeshInstance3D" parent="Table/Chair3" unique_id=1921777879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_klgks")
+
+[node name="Chair4" type="Node3D" parent="Table" unique_id=825772012]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.2, 1, 0)
+
+[node name="SeatCushion" type="MeshInstance3D" parent="Table/Chair4" unique_id=629124766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_78bhq")
+
+[node name="Backrest" type="MeshInstance3D" parent="Table/Chair4" unique_id=1557607973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.29)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_wyblv")
+
+[node name="Leg" type="MeshInstance3D" parent="Table/Chair4" unique_id=1482470563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
+material_override = SubResource("StandardMaterial3D_107jk")
+mesh = SubResource("BoxMesh_klgks")
+
+[node name="TableCamera" type="Camera3D" parent="." unique_id=1592709915]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 4, 6)
+
+[node name="CardUI" type="CanvasLayer" parent="." unique_id=1241285088]
+visible = false
+script = ExtResource("5_xorjj")
+
+[node name="Card1" type="ColorRect" parent="CardUI" unique_id=1608464337]
+
+[node name="PlayedCardsArea" type="Control" parent="CardUI" unique_id=958588056]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 450.0
+offset_top = 300.0
+offset_right = 490.0
+offset_bottom = 340.0
+
+[node name="PlayedCardsRow" type="HBoxContainer" parent="CardUI/PlayedCardsArea" unique_id=1523358404]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_ka7wq")
+
+[node name="TurnStatusLabel" type="Label" parent="CardUI" unique_id=1155643930]
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(450, 50)
+theme_override_font_sizes/font_size = 28
+script = ExtResource("4_8cv3p")
+
+[node name="HandBackground" type="PanelContainer" parent="." unique_id=1783848742]
+
+[node name="HandContainer" type="Control" parent="." unique_id=1398172118]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CardRow" type="HBoxContainer" parent="HandContainer" unique_id=1304612196]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3_4o3f6")
+
+[node name="PlayButton" type="Button" parent="HandContainer" unique_id=808694470 node_paths=PackedStringArray("hand_display", "played_cards_display", "interact_zone")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+text = "Đánh bài"
+script = ExtResource("4_v5vuv")
+hand_display = NodePath("../CardRow")
+played_cards_display = NodePath("../../CardUI/PlayedCardsArea/PlayedCardsRow")
+interact_zone = NodePath("../../Table/InteractZone")
+
+[node name="SkipButton" type="Button" parent="HandContainer" unique_id=529458661 node_paths=PackedStringArray("interact_zone")]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 615.0
+offset_right = 1015.0
+offset_bottom = 646.0
+focus_mode = 0
+text = "Bỏ lượt"
+script = ExtResource("7_01y1d")
+interact_zone = NodePath("../../Table/InteractZone")
+
+[node name="NetworkTest" type="Node" parent="." unique_id=357917334]
+script = ExtResource("6_x5k2b")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=428787054]
+environment = SubResource("Environment_3ydn5")
+
+[editable path="Player/Idle"]

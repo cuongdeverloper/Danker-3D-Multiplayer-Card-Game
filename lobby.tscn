@@ -1,0 +1,435 @@
+[gd_scene format=3 uid="uid://de225waumq4mc"]
+
+[ext_resource type="Script" uid="uid://4bugscsvxmym" path="res://lobby.gd" id="1_lobby"]
+[ext_resource type="PackedScene" path="res://character_preview.tscn" id="2_preview"]
+[ext_resource type="Texture2D" uid="uid://cdufjlajt4ty" path="res://ui_kit/coin_icon.png" id="3_coin_icon"]
+[ext_resource type="PackedScene" uid="uid://d3dogl4j6wd8q" path="res://Medieval Village MegaKit[Standard]/FBX/Floor_WoodDark.fbx" id="4_floor"]
+[ext_resource type="PackedScene" uid="uid://c3duq4aplxpai" path="res://Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_WoodGrid.fbx" id="5_wall_back"]
+[ext_resource type="PackedScene" uid="uid://dggxgidvkp7bf" path="res://Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_Door_Round.fbx" id="6_wall_door"]
+[ext_resource type="PackedScene" uid="uid://cdtoapi1kj40c" path="res://Medieval Village MegaKit[Standard]/FBX/Corner_Interior_Big.fbx" id="7_corner"]
+[ext_resource type="PackedScene" uid="uid://de30jscfarctm" path="res://Medieval Village MegaKit[Standard]/FBX/Prop_Crate.fbx" id="8_crate"]
+[ext_resource type="PackedScene" uid="uid://dmnv1qk15p4wh" path="res://Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_Window_Wide_Round.fbx" id="10_window"]
+[ext_resource type="PackedScene" uid="uid://c8fb43ra3758f" path="res://Medieval Village MegaKit[Standard]/FBX/Wall_UnevenBrick_Door_Round.fbx" id="11_ext_wall_door"]
+[ext_resource type="PackedScene" uid="uid://cpavjp6keisk2" path="res://Medieval Village MegaKit[Standard]/FBX/Wall_UnevenBrick_Window_Wide_Round.fbx" id="12_ext_wall_window"]
+[ext_resource type="PackedScene" uid="uid://da72hjnwv31sm" path="res://Medieval Village MegaKit[Standard]/FBX/Corner_Exterior_Brick.fbx" id="13_ext_corner"]
+[ext_resource type="PackedScene" uid="uid://k0fipgvnot5s" path="res://Medieval Village MegaKit[Standard]/FBX/Roof_RoundTiles_4x4.fbx" id="14_roof"]
+[ext_resource type="PackedScene" uid="uid://dsloder1hi8eb" path="res://Medieval Village MegaKit[Standard]/FBX/Prop_Chimney.fbx" id="15_chimney"]
+[ext_resource type="PackedScene" uid="uid://c4sx4nunq70iu" path="res://Medieval Village MegaKit[Standard]/FBX/Floor_Brick.fbx" id="16_ext_floor"]
+[ext_resource type="Texture2D" uid="uid://cgshxkj5ihjdi" path="res://BG.png" id="17_bg_image"]
+
+[sub_resource type="Environment" id="Environment_tavern"]
+background_mode = 1
+background_color = Color(0.05, 0.035, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.4, 0.28, 1)
+ambient_light_energy = 0.5
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.4, 0.28, 0.2, 1)
+fog_density = 0.03
+
+[node name="Lobby" type="Control" unique_id=1635300308]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")
+
+[node name="World3D" type="Node3D" parent="." unique_id=866421921]
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World3D" unique_id=1630329901]
+environment = SubResource("Environment_tavern")
+
+[node name="MainCamera" type="Camera3D" parent="World3D" unique_id=497202698]
+transform = Transform3D(1, 0, 0, 0, 0.981, 0.199, 0, -0.199, 0.981, 0.8, 1.7, 2.6)
+current = true
+fov = 55.0
+
+[node name="MoonLight" type="DirectionalLight3D" parent="World3D" unique_id=863790721]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 0, 0)
+light_color = Color(0.95, 0.72, 0.45, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="LanternGlow" type="OmniLight3D" parent="World3D" unique_id=976273279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.6, -1.5)
+light_color = Color(1, 0.62, 0.22, 1)
+light_energy = 4.0
+omni_range = 4.5
+
+[node name="TorchGlow2" type="OmniLight3D" parent="World3D" unique_id=4409273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.5, -3.6)
+light_color = Color(1, 0.58, 0.2, 1)
+light_energy = 3.2
+omni_range = 4.0
+
+[node name="BgBuildingGlow" type="OmniLight3D" parent="World3D" unique_id=1388100565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.2, -5.5)
+light_color = Color(1, 0.68, 0.32, 1)
+light_energy = 4.5
+omni_range = 7.0
+
+[node name="Floor1" parent="World3D" unique_id=2037145104 instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3)
+
+[node name="Floor2" parent="World3D" unique_id=664861979 instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="Floor3" parent="World3D" unique_id=2062688664 instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+
+[node name="Floor4" parent="World3D" unique_id=1576544309 instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
+
+[node name="Floor5" parent="World3D" unique_id=121526835 instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="Floor6" parent="World3D" unique_id=11435728 instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
+
+[node name="WallBack1" parent="World3D" unique_id=450482131 instance=ExtResource("5_wall_back")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+
+[node name="WallBack2" parent="World3D" unique_id=167390015 instance=ExtResource("6_wall_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="WallBack3" parent="World3D" unique_id=793750209 instance=ExtResource("5_wall_back")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="WallLeft1" parent="World3D" unique_id=276554239 instance=ExtResource("10_window")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3, 0, -3)
+
+[node name="WallLeft2" parent="World3D" unique_id=2002481420 instance=ExtResource("5_wall_back")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3, 0, -1)
+
+[node name="CornerBackLeft" parent="World3D" unique_id=222451177 instance=ExtResource("7_corner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4)
+
+[node name="PropCrate1" parent="World3D" unique_id=94664147 instance=ExtResource("8_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -3.6)
+
+[node name="PropCrate2" parent="World3D" unique_id=1697606863 instance=ExtResource("8_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -3.6)
+
+[node name="BgBuilding" type="Node3D" parent="World3D" unique_id=792642581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -8)
+
+[node name="BgFloor1" parent="World3D/BgBuilding" unique_id=813304789 instance=ExtResource("16_ext_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="BgFloor2" parent="World3D/BgBuilding" unique_id=798613066 instance=ExtResource("16_ext_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+
+[node name="BgFloor3" parent="World3D/BgBuilding" unique_id=672157986 instance=ExtResource("16_ext_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+
+[node name="BgFloor4" parent="World3D/BgBuilding" unique_id=1674773380 instance=ExtResource("16_ext_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="BgWallDoor" parent="World3D/BgBuilding" unique_id=722321654 instance=ExtResource("11_ext_wall_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2)
+
+[node name="BgWallWindow" parent="World3D/BgBuilding" unique_id=1972607061 instance=ExtResource("12_ext_wall_window")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
+
+[node name="BgCornerLeft" parent="World3D/BgBuilding" unique_id=83835697 instance=ExtResource("13_ext_corner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="BgCornerRight" parent="World3D/BgBuilding" unique_id=997937717 instance=ExtResource("13_ext_corner")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 2, 0, 2)
+
+[node name="BgRoof" parent="World3D/BgBuilding" unique_id=1506067551 instance=ExtResource("14_roof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+
+[node name="BgChimney" parent="World3D/BgBuilding" unique_id=152382664 instance=ExtResource("15_chimney")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 3.1, -0.8)
+
+[node name="BGImage" type="TextureRect" parent="." unique_id=1253063446]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_bg_image")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Background" type="ColorRect" parent="." unique_id=478535798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.028, 0.03, 0.4)
+
+[node name="GlowTop" type="ColorRect" parent="." unique_id=1258461082]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.55
+grow_horizontal = 2
+color = Color(0.42, 0.24, 0.08, 0.2)
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=517485742]
+
+[node name="MainMargin" type="MarginContainer" parent="UILayer" unique_id=1815231855]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 56.0
+offset_right = -1.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MainVBox" type="VBoxContainer" parent="UILayer/MainMargin" unique_id=415934449]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="UILayer/MainMargin/MainVBox" unique_id=685029965]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.83, 0.68, 0.21, 1)
+theme_override_font_sizes/font_size = 38
+text = "🃏 DANKER"
+horizontal_alignment = 1
+
+[node name="MainLayout" type="HBoxContainer" parent="UILayer/MainMargin/MainVBox" unique_id=415934448]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 44
+
+[node name="ActionColumn" type="VBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout" unique_id=2032870832]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PlayButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn" unique_id=377742034]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vào bàn chơi"
+
+[node name="ShopButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn" unique_id=1501509065]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cửa hàng"
+
+[node name="CustomizeButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn" unique_id=189422284]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Trang phục / Đổi màu bàn"
+
+[node name="AdButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn" unique_id=803755466]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Quảng cáo (+30 xu)"
+
+[node name="ActionSpacer" type="Control" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn" unique_id=767731572]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StageColumn" type="VBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout" unique_id=1252441496]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="HomeView" type="VBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn" unique_id=931299605]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="PreviewCenter" type="Control" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/HomeView" unique_id=2055336618]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewPanelContainer" type="PanelContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/HomeView/PreviewCenter" unique_id=482508717]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -540.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/HomeView/PreviewCenter/PreviewPanelContainer" unique_id=281201738]
+custom_minimum_size = Vector2(480, 540)
+layout_mode = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/HomeView/PreviewCenter/PreviewPanelContainer/PreviewViewportContainer" unique_id=605440093]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(480, 540)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/HomeView/PreviewCenter/PreviewPanelContainer/PreviewViewportContainer/PreviewViewport" unique_id=1095200576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 2.9)
+current = true
+fov = 38.0
+
+[node name="CharacterPreviewStage" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/HomeView/PreviewCenter/PreviewPanelContainer/PreviewViewportContainer/PreviewViewport" unique_id=54985686 instance=ExtResource("2_preview")]
+
+[node name="ShopPage" type="PanelContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn" unique_id=931299606]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShopPageContent" type="VBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage" unique_id=1887872708]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="HBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent" unique_id=226253195]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackIconButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/TopBar" unique_id=1171357025]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 4
+text = "‹"
+
+[node name="ShopTitleLabel" type="Label" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/TopBar" unique_id=931299607]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.68, 0.21, 1)
+theme_override_font_sizes/font_size = 26
+text = "CỬA HÀNG"
+
+[node name="SearchBar" type="LineEdit" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/TopBar" unique_id=141620785]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+placeholder_text = "Tìm vật phẩm..."
+
+[node name="ShopBody" type="HBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent" unique_id=931299612]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="CategorySidebar" type="VBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody" unique_id=931299608]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="DetailPanel" type="PanelContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody" unique_id=2051029055]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="DetailContent" type="VBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/DetailPanel" unique_id=270863930]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="DetailIcon" type="Label" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/DetailPanel/DetailContent" unique_id=1503291849]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "🎁"
+horizontal_alignment = 1
+
+[node name="DetailRarity" type="Label" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/DetailPanel/DetailContent" unique_id=775089839]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "PHỔ BIẾN"
+horizontal_alignment = 1
+
+[node name="DetailName" type="Label" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/DetailPanel/DetailContent" unique_id=470245254]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Chọn 1 vật phẩm"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DetailDesc" type="Label" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/DetailPanel/DetailContent" unique_id=265160397]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DetailSpacer" type="Control" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/DetailPanel/DetailContent" unique_id=1636989122]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DetailPrice" type="Label" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/DetailPanel/DetailContent" unique_id=1680562504]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="DetailActionButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/DetailPanel/DetailContent" unique_id=986535445]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Mua"
+
+[node name="ShopItemsScroll" type="ScrollContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody" unique_id=931299609]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ShopItemsContainer" type="GridContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/ShopItemsScroll" unique_id=931299610]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="CoinsBox" type="PanelContainer" parent="UILayer" unique_id=773013330]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 20.0
+offset_right = -40.0
+offset_bottom = 78.0
+grow_horizontal = 0
+
+[node name="CoinsRow" type="HBoxContainer" parent="UILayer/CoinsBox" unique_id=773013333]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CoinsIcon" type="TextureRect" parent="UILayer/CoinsBox/CoinsRow" unique_id=773013332]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_coin_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinsLabel" type="Label" parent="UILayer/CoinsBox/CoinsRow" unique_id=773013331]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.2, 0.09, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 28
+text = "0"
+vertical_alignment = 1
+
+[connection signal="pressed" from="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/ShopButton" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/CustomizeButton" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/AdButton" to="." method="_on_ad_pressed"]

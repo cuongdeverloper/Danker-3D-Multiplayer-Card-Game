@@ -1,3 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Đã giải nén sẵn ra thư mục PNG/ và đang dùng trực tiếp trong project — giữ
+# nguyên các file zip gốc này chỉ tốn dung lượng repo, không phục vụ gì thêm.
+Pixel Parchment UI Kit/Pixel Parchment UI Kit/PNG Files.zip
+Pixel Parchment UI Kit/Pixel Parchment UI Kit/Pixel Parchment UI.zip
+Pixel Parchment UI Kit/Pixel Parchment UI Kit/Pixel_Parchment_UI-1.0-pc.zip
+Pixel Parchment UI Kit/Pixel Parchment UI Kit/Pixel_Parchment_UI-1.0-mac.zip
