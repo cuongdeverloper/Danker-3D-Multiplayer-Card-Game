@@ -230,6 +230,22 @@ func announce_win(winner_name: String) -> void:
 	else:
 		turn_status_label.show_message("%s ĐÃ THẮNG VÁN NÀY! (bạn mất %d xu tiền cược)" % [winner_name, ANTE_AMOUNT])
 		_log("[color=#d4ae35]%s ĐÃ THẮNG VÁN NÀY![/color] (bạn mất %d xu tiền cược)" % [winner_name, ANTE_AMOUNT])
+	_auto_start_next_round()
+
+# Tự động bắt đầu ván mới sau khi ván trước kết thúc, miễn là người chơi vẫn còn
+# ngồi ở bàn và đủ xu cược — không cần đứng dậy rồi ngồi lại mới chơi tiếp được.
+func _auto_start_next_round() -> void:
+	await get_tree().create_timer(3.0).timeout
+	# game_over có thể đã bị đặt lại thành false nếu người chơi tự đứng dậy rồi
+	# ngồi lại (kích hoạt _start_new_round thủ công) trước khi bộ đếm này chạy xong —
+	# lúc đó không được tự khởi động thêm 1 ván nữa đè lên ván đang chơi.
+	if not game_over or not (current_player and current_player.is_sitting):
+		return
+	if not CurrencyManager.can_afford(ANTE_AMOUNT):
+		turn_status_label.show_message("Không đủ xu để chơi ván mới!")
+		_log("[color=#d4ae35]Không đủ xu để chơi ván mới — hãy đứng dậy kiếm thêm xu.[/color]")
+		return
+	_start_new_round()
 
 func player_skip() -> void:
 	turn_status_label.show_message("Bạn bỏ lượt")

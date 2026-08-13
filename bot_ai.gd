@@ -79,7 +79,7 @@ static func find_move(hand: Array, last_type: String, last_cards: Array) -> Arra
 				var triple = rank_groups[rank].slice(0, 3)
 				if triple[0].get_rank_value() > last_cards[0].get_rank_value():
 					return triple
-		return []
+		return _find_beating_bomb(rank_groups, last_type, last_cards)
 
 	if last_type == "Tứ quý":
 		for rank in rank_groups:
@@ -111,6 +111,6 @@ static func find_move(hand: Array, last_type: String, last_cards: Array) -> Arra
 					break
 			if straight.size() == needed_length:
 				return straight
-		return []
+		return _find_beating_bomb(rank_groups, last_type, last_cards)
 
 	return []

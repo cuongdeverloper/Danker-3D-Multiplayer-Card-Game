@@ -1,4 +1,4 @@
-extends Node
+﻿extends Node
 class_name PokerRules
 
 static func check_combo(cards: Array) -> String:
@@ -104,8 +104,8 @@ static func can_beat(new_type: String, new_cards: Array, last_type: String, last
 				return new_cards.size() / 2 >= 4
 			return false
 		if last_bomb > 0:
-			return new_bomb > last_bomb
-		return false
+			return new_bomb > last_bomb  # bomb chỉ chặt được bomb yếu hơn
+		return true  # bomb chặt được mọi bộ bài thường khác
 
 	if last_bomb > 0:
 		return false  # bộ thường không chặt được bomb
