@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://qcwsfdyh6k2b"
+path="res://.godot/imported/dirt.obj-53f139b97cebf662f5318a6eebe004d5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/dirt.obj-53f139b97cebf662f5318a6eebe004d5.mesh"]
+
+source_file="res://Kenny-kit/kenney_hexagon-kit/Models/OBJ format/dirt.obj"
+dest_files=["res://.godot/imported/dirt.obj-53f139b97cebf662f5318a6eebe004d5.mesh", "res://.godot/imported/dirt.obj-53f139b97cebf662f5318a6eebe004d5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

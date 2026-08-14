@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cixpf8k5vtq7j"
+path="res://.godot/imported/building-wall.obj-a771d2516852ec4fabde27488b9700a3.mesh"
+
+[deps]
+
+files=["res://.godot/imported/building-wall.obj-a771d2516852ec4fabde27488b9700a3.mesh"]
+
+source_file="res://Kenny-kit/kenney_hexagon-kit/Models/OBJ format/building-wall.obj"
+dest_files=["res://.godot/imported/building-wall.obj-a771d2516852ec4fabde27488b9700a3.mesh", "res://.godot/imported/building-wall.obj-a771d2516852ec4fabde27488b9700a3.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

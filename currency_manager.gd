@@ -12,6 +12,7 @@ var equipped_table_color_id: String = ""
 var equipped_character_skin_id: String = ""
 var equipped_glasses_id: String = ""
 var equipped_pet_id: String = ""
+var equipped_play_option_id: String = "tien_len_room"
 
 func _ready() -> void:
 	_load()
@@ -70,6 +71,10 @@ func equip_pet(item_id: String) -> void:
 	equipped_pet_id = item_id
 	_save()
 
+func equip_play_option(option_id: String) -> void:
+	equipped_play_option_id = option_id
+	_save()
+
 func _save() -> void:
 	var data := {
 		"coins": coins,
@@ -79,6 +84,7 @@ func _save() -> void:
 		"equipped_character_skin_id": equipped_character_skin_id,
 		"equipped_glasses_id": equipped_glasses_id,
 		"equipped_pet_id": equipped_pet_id,
+		"equipped_play_option_id": equipped_play_option_id,
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
@@ -100,3 +106,4 @@ func _load() -> void:
 	equipped_character_skin_id = parsed.get("equipped_character_skin_id", "")
 	equipped_glasses_id = parsed.get("equipped_glasses_id", "")
 	equipped_pet_id = parsed.get("equipped_pet_id", "")
+	equipped_play_option_id = parsed.get("equipped_play_option_id", "tien_len_room")

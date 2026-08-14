@@ -3,14 +3,12 @@ extends Control
 const AD_REWARD := 30
 const AD_WATCH_SECONDS := 3.0
 
-const GAME_MODES := [
-	{"id": "tien_len", "name": "Tiến Lên", "icon": "🃏", "available": true, "scene": "res://room.tscn"},
-	{"id": "poker", "name": "Poker", "icon": "♠", "available": false, "scene": ""},
-	{"id": "xi_lat", "name": "Xì Lát", "icon": "🀄", "available": false, "scene": ""},
-	{"id": "co_vua", "name": "Cờ Vua", "icon": "♟", "available": false, "scene": ""},
-	{"id": "phom", "name": "Phỏm", "icon": "🎴", "available": false, "scene": ""},
-	{"id": "lieng", "name": "Liêng", "icon": "🎲", "available": false, "scene": ""},
-	{"id": "liars_bar", "name": "Liar's Bar", "icon": "🍸", "available": false, "scene": ""},
+# Lobby chỉ chọn MAP (bối cảnh) — trò chơi (Tiến Lên/Old Maid/Poker...) được
+# chọn SAU, ngay tại bàn trong map (xem game_choice_zone.gd) — map nào cũng
+# chơi được game nào, không ghép cặp cố định map+game nữa.
+const PLAY_OPTIONS := [
+	{"id": "room", "name": "Quán trọ", "available": true, "scene": "res://room.tscn"},
+	{"id": "village", "name": "Làng ven suối", "available": true, "scene": "res://map_village.tscn"},
 ]
 
 const CATEGORIES := [
@@ -89,6 +87,9 @@ const RARITY_INFO := {
 @onready var shop_items_container: GridContainer = $UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/ShopBody/ShopItemsScroll/ShopItemsContainer
 @onready var ad_button: Button = $UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/AdButton
 @onready var play_button: Button = $UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/PlayButton
+@onready var prev_play_button: Button = $UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/PlaySelectorRow/PrevPlayButton
+@onready var next_play_button: Button = $UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/PlaySelectorRow/NextPlayButton
+@onready var play_name_label: Label = $UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/PlaySelectorRow/PlayNameLabel
 @onready var character_preview = $UILayer/MainMargin/MainVBox/MainLayout/StageColumn/HomeView/PreviewCenter/PreviewPanelContainer/PreviewViewportContainer/PreviewViewport/CharacterPreviewStage
 @onready var shop_button: Button = $UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/ShopButton
 @onready var back_button: Button = $UILayer/MainMargin/MainVBox/MainLayout/StageColumn/ShopPage/ShopPageContent/TopBar/BackIconButton
@@ -132,6 +133,14 @@ func _ready() -> void:
 	_style_coins_label()
 	_style_shop_background()
 	_style_detail_panel()
+	prev_play_button.pressed.connect(_on_play_option_step.bind(-1))
+	next_play_button.pressed.connect(_on_play_option_step.bind(1))
+	_style_chrome_button(prev_play_button)
+	_style_chrome_button(next_play_button)
+	play_name_label.add_theme_color_override("font_color", TEXT_LIGHT)
+	play_name_label.add_theme_color_override("font_outline_color", TEXT_OUTLINE)
+	play_name_label.add_theme_constant_override("outline_size", TEXT_OUTLINE_SIZE)
+	_refresh_play_selector()
 	_refresh_play_button()
 	_refresh_categories()
 	_refresh_shop()
@@ -502,10 +511,33 @@ func _on_coins_changed(new_amount: int) -> void:
 	coins_label.text = "%d" % new_amount
 
 func _on_play_pressed() -> void:
-	var mode := _get_default_mode()
-	if mode.is_empty():
+	var option := _get_selected_play_option()
+	if option.is_empty() or not option.available:
 		return
-	get_tree().change_scene_to_file(mode.scene)
+	get_tree().change_scene_to_file(option.scene)
+
+func _get_selected_play_option() -> Dictionary:
+	for o in PLAY_OPTIONS:
+		if o.id == CurrencyManager.equipped_play_option_id:
+			return o
+	return PLAY_OPTIONS[0]
+
+func _get_selected_play_option_index() -> int:
+	for i in range(PLAY_OPTIONS.size()):
+		if PLAY_OPTIONS[i].id == CurrencyManager.equipped_play_option_id:
+			return i
+	return 0
+
+func _on_play_option_step(delta: int) -> void:
+	var count := PLAY_OPTIONS.size()
+	var next_index := (_get_selected_play_option_index() + delta + count) % count
+	CurrencyManager.equip_play_option(PLAY_OPTIONS[next_index].id)
+	_refresh_play_selector()
+	_refresh_play_button()
+
+func _refresh_play_selector() -> void:
+	var option := _get_selected_play_option()
+	play_name_label.text = "%s%s" % [option.name, "" if option.available else " (sắp ra mắt)"]
 
 func _on_shop_pressed() -> void:
 	home_view.visible = false
@@ -526,6 +558,13 @@ func _on_item_preview(item: Dictionary) -> void:
 	elif item.type == "glasses":
 		character_preview.preview_glasses(item.model_path)
 
+# Rê chuột ra khỏi thẻ đang xem thử (chưa mua/trang bị) thì trả bục xem trước về
+# đúng nhân vật/kính đang thật sự trang bị — tránh xem thử 1 lần rồi bục cứ giữ
+# nguyên món chưa sở hữu đó mãi, dễ khiến người chơi tưởng nhầm là đã trang bị.
+func _on_item_preview_end() -> void:
+	if character_preview:
+		character_preview.reset_preview()
+
 func _on_ad_pressed() -> void:
 	ad_button.disabled = true
 	ad_button.text = "Đang xem quảng cáo..."
@@ -534,19 +573,9 @@ func _on_ad_pressed() -> void:
 	ad_button.disabled = false
 	ad_button.text = "Xem quảng cáo (+%d xu)" % AD_REWARD
 
-# Không còn màn chọn thể loại chơi ở giữa Lobby nữa — hiện tại chỉ Tiến Lên chơi
-# được nên nút "Vào bàn chơi" bấm là vào thẳng, không cần bước chọn. GAME_MODES
-# vẫn giữ nguyên (kể cả các mục "available=false") để dễ bật lại UI chọn mode sau
-# này khi có thêm game thật, không cần thêm dữ liệu mới.
-func _get_default_mode() -> Dictionary:
-	for m in GAME_MODES:
-		if m.available:
-			return m
-	return {}
-
 func _refresh_play_button() -> void:
-	var mode := _get_default_mode()
-	if mode.is_empty():
+	var option := _get_selected_play_option()
+	if option.is_empty() or not option.available:
 		play_button.disabled = true
 		play_button.text = "Sắp ra mắt"
 		return
@@ -689,6 +718,7 @@ func _build_item_card(item: Dictionary) -> Control:
 	select_button.pressed.connect(_select_shop_item.bind(item.id))
 	if is_previewable:
 		select_button.mouse_entered.connect(_on_item_preview.bind(item))
+		select_button.mouse_exited.connect(_on_item_preview_end)
 	card.add_child(select_button)
 
 	var is_favorited := CurrencyManager.is_favorited(item.id)

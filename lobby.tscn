@@ -218,6 +218,28 @@ size_flags_horizontal = 0
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
+[node name="PlaySelectorRow" type="HBoxContainer" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn" unique_id=3402210001]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrevPlayButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/PlaySelectorRow" unique_id=3402210002]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+text = "‹"
+
+[node name="PlayNameLabel" type="Label" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/PlaySelectorRow" unique_id=3402210003]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextPlayButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn/PlaySelectorRow" unique_id=3402210004]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+text = "›"
+
 [node name="PlayButton" type="Button" parent="UILayer/MainMargin/MainVBox/MainLayout/ActionColumn" unique_id=377742034]
 custom_minimum_size = Vector2(0, 78)
 layout_mode = 2

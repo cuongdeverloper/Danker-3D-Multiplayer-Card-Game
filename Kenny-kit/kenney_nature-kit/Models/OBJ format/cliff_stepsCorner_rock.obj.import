@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://kbjgnq1fmug1"
+path="res://.godot/imported/cliff_stepsCorner_rock.obj-652dee7e203f938ac0dffb677229051f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cliff_stepsCorner_rock.obj-652dee7e203f938ac0dffb677229051f.mesh"]
+
+source_file="res://Kenny-kit/kenney_nature-kit/Models/OBJ format/cliff_stepsCorner_rock.obj"
+dest_files=["res://.godot/imported/cliff_stepsCorner_rock.obj-652dee7e203f938ac0dffb677229051f.mesh", "res://.godot/imported/cliff_stepsCorner_rock.obj-652dee7e203f938ac0dffb677229051f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

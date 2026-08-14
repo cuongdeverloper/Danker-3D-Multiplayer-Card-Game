@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dsoo10bpg0x6j"
+path="res://.godot/imported/dirt-lumber.obj-1ddef3f1468b82d57713da30d233214d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/dirt-lumber.obj-1ddef3f1468b82d57713da30d233214d.mesh"]
+
+source_file="res://Kenny-kit/kenney_hexagon-kit/Models/OBJ format/dirt-lumber.obj"
+dest_files=["res://.godot/imported/dirt-lumber.obj-1ddef3f1468b82d57713da30d233214d.mesh", "res://.godot/imported/dirt-lumber.obj-1ddef3f1468b82d57713da30d233214d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

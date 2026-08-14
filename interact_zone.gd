@@ -1,6 +1,10 @@
 extends Area3D
 class_name InteractZone
 
+# Bao cho GameChoiceZone (neu ban nay duoc spawn dong vao 1 map dung chung
+# nhieu game) biet nguoi choi da roi ban de don dep + cho chon game khac.
+signal player_left_table
+
 @export var card_ui: CanvasLayer
 @export var main_camera: Camera3D
 @export var table_camera: Camera3D
@@ -124,6 +128,7 @@ func _stand_up() -> void:
 	player_in_zone = false
 	_reset_table_ui()
 	_update_table_cards([])
+	player_left_table.emit()
 
 func _log(text: String) -> void:
 	if not history_label:

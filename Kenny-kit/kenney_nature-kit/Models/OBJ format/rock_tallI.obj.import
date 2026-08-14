@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dy3yx6kmsqiui"
+path="res://.godot/imported/rock_tallI.obj-f2b05c3e3ef1f030f745bc8f1e37b02d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/rock_tallI.obj-f2b05c3e3ef1f030f745bc8f1e37b02d.mesh"]
+
+source_file="res://Kenny-kit/kenney_nature-kit/Models/OBJ format/rock_tallI.obj"
+dest_files=["res://.godot/imported/rock_tallI.obj-f2b05c3e3ef1f030f745bc8f1e37b02d.mesh", "res://.godot/imported/rock_tallI.obj-f2b05c3e3ef1f030f745bc8f1e37b02d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
